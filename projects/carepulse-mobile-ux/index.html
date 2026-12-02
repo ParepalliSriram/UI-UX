@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePulse — Mobile Health App UX &amp; Design System | Sriram Parepalli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .swatch { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; }
+    .swatch-color { height: 64px; }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .comp-showcase { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px; }
+    .comp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .cp-btn { min-height: 48px; padding: 0 18px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid transparent; }
+    .cp-btn-primary { background: #0d9488; color: #fff; }
+    .cp-btn-secondary { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .cp-btn-ghost { background: #fff; color: #334155; border-color: #cbd5e1; }
+    .cp-btn-disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+    .cp-input { min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; }
+    .cp-input.error { border-color: #dc2626; background: #fef2f2; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">SP</span>
+        <span>Sriram Parepalli</span>
+      </a>
+      <nav class="nav-links" aria-label="Case study navigation">
+        <a href="../../index.html">Portfolio</a>
+        <a href="#personas">Personas</a>
+        <a href="#design-system">Design System</a>
+        <a href="#prototype">Prototype</a>
+        <a class="nav-cta" href="prototype.html">Open Mobile Prototype</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../../index.html">← Back to Portfolio</a>
+        <div class="case-meta">
+          <span class="tag tag-teal">Case Study 02</span>
+          <span class="tag tag-neutral">Mobile App UX Concept</span>
+          <span class="tag tag-neutral">Design System &amp; WCAG AA</span>
+        </div>
+        <h1 style="margin:12px 0 14px; font-size:clamp(30px,4vw,44px); letter-spacing:-0.03em;">
+          CarePulse — Patient Health &amp; Medication Companion App
+        </h1>
+        <p class="cs-lead" style="margin-bottom:20px;">
+          Designing an accessible, low-friction mobile medication tracker from user personas and information architecture to a reusable UI component library and responsive interactive prototype.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary" style="background:var(--accent-teal);" href="#prototype">Try Mobile Prototype ↓</a>
+          <a class="btn btn-secondary" href="prototype.html" target="_blank" rel="noopener">Launch Full-Screen Mobile View</a>
+        </div>
+
+        <div class="cs-meta-grid">
+          <div class="metric-card">
+            <div class="metric-label">Role</div>
+            <div class="metric-value">UI/UX Designer &amp; System Builder</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Tools</div>
+            <div class="metric-value">Figma, Design Tokens, HTML/CSS/JS</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Viewports Tested</div>
+            <div class="metric-value">375px · 390px · 430px</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Ergonomics</div>
+            <div class="metric-value">48px Touch Targets &amp; Large-Text Mode</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="personas" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">01 · User Personas &amp; Core Friction</div>
+        <h2>Designing for both busy professionals and older caregivers</h2>
+        <p class="cs-lead">
+          Medication apps fail when onboarding asks for full pharmacy histories upfront or uses tiny, low-contrast controls. Two personas anchored our information architecture.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <span class="tag tag-teal" style="margin-bottom:10px;">Persona 1 · Primary Patient</span>
+            <h3>Rohan Kulkarni (29)</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Product Analyst · Newly managing hypertension</p>
+            <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--text-secondary);">
+              <li><strong>Goal:</strong> Set up daily morning reminders in under 30 seconds and log doses in one tap.</li>
+              <li><strong>Pain Point:</strong> Abandons apps with 8-screen medical questionnaires before showing the home screen.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="tag tag-blue" style="margin-bottom:10px;">Persona 2 · Accessibility &amp; Caregiver</span>
+            <h3>Meenakshi Devi (58)</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Retired Teacher · Post-discharge recovery with family support</p>
+            <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--text-secondary);">
+              <li><strong>Goal:</strong> Read dosage schedules clearly without squinting and notify her daughter if a dose is missed.</li>
+              <li><strong>Pain Point:</strong> Color-only status dots and small 32px buttons cause accidental taps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="section-kicker">02 · Information Architecture &amp; User Journey</div>
+        <h2>Flattening navigation to 3 core hubs</h2>
+        <div class="matrix-table-wrap" style="margin-bottom:22px;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Journey Stage</th>
+                <th>User Action</th>
+                <th>Friction Eliminated</th>
+                <th>CarePulse Design Choice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Onboarding</strong></td>
+                <td>Goal selection + skip option</td>
+                <td>Long upfront prescription forms</td>
+                <td>3-step progressive setup with explicit "Skip to Today Hub" exit.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Daily Logging</strong></td>
+                <td>Tap "Mark Taken" or "Snooze 15m"</td>
+                <td>Navigating into detail pages per pill</td>
+                <td>Time-grouped cards (Morning / Afternoon / Evening) with inline 48px actions + Undo.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Vitals &amp; Caregiver</strong></td>
+                <td>Check BP trend &amp; missed-dose alert</td>
+                <td>Hidden caregiver permissions</td>
+                <td>Dedicated 3-tab bottom bar (Today · Vitals · Caregiver) with large-text toggle.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-system" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">03 · Reusable UI Component Library &amp; Tokens</div>
+        <h2>Accessible tokens built for WCAG 2.1 AA compliance</h2>
+        <p class="cs-lead">
+          Every color token, typography step, button variant, and input state was standardized so screens scale cleanly across 375px–430px viewports and Large-Text mode.
+        </p>
+
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#0d9488;"></div>
+            <div class="swatch-info"><strong>Teal Primary</strong><br /><code>#0D9488</code> · White text 3.7:1 (Large/Bold)</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#0f766e;"></div>
+            <div class="swatch-info"><strong>Teal Hover / Active</strong><br /><code>#0F766E</code> · White text 5.4:1 AA</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#0f172a;"></div>
+            <div class="swatch-info"><strong>Ink Primary</strong><br /><code>#0F172A</code> · On white 17.4:1 AAA</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#166534;"></div>
+            <div class="swatch-info"><strong>Success Semantic</strong><br /><code>#166534</code> on <code>#DCFCE7</code> · 7.1:1 AAA</div>
+          </div>
+        </div>
+
+        <div class="comp-showcase">
+          <div style="font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:12px;">INTERACTIVE COMPONENT SPEC (MIN 48PX HEIGHT)</div>
+          <div class="comp-row">
+            <button class="cp-btn cp-btn-primary">Primary Action (48px)</button>
+            <button class="cp-btn cp-btn-secondary">Secondary Soft</button>
+            <button class="cp-btn cp-btn-ghost">Ghost / Snooze</button>
+            <button class="cp-btn cp-btn-disabled" disabled>Disabled State</button>
+          </div>
+          <div class="comp-row" style="margin-bottom:0;">
+            <input class="cp-input" value="Amlodipine 5mg" aria-label="Default input example" />
+            <input class="cp-input error" value="" placeholder="Validation Error State *" aria-label="Error input example" />
+            <span class="tag tag-teal">✓ Taken (Icon + Text)</span>
+            <span class="tag" style="background:#fef3c7; color:#92400e;">Due Now</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">04 · Interactive Mobile Prototype</div>
+        <h2>Test responsive viewports &amp; WCAG Large-Text mode</h2>
+        <p class="cs-lead">
+          Walk through the 3-step onboarding, log or snooze medications on the Today Hub, test empty-form validation in "+ Add Medication", switch between <strong>375px / 390px / 430px</strong>, and toggle <strong>WCAG Large-Text Mode</strong>.
+        </p>
+
+        <div class="proto-frame-wrap">
+          <div class="proto-frame-bar">
+            <span>CarePulse Mobile Prototype (Responsive 375px–430px)</span>
+            <a class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" href="prototype.html" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          </div>
+          <iframe class="proto-iframe" style="height:840px;" src="prototype.html" title="CarePulse Interactive Mobile Prototype"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../verichat-ai-workspace/index.html">← Previous: VeriChat AI Workspace</a>
+      <a href="../../index.html">Back to Portfolio Home</a>
+    </div>
+  </footer>
+</body>
+</html>
