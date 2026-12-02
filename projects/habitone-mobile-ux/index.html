@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitOne — Minimal Habit Tracker UX | Sriram Parepalli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .swatch { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; }
+    .swatch-top { height: 52px; }
+    .swatch-txt { padding: 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">SP</span>
+        <span>Sriram Parepalli</span>
+      </a>
+      <nav class="nav-links" aria-label="Case study navigation">
+        <a href="../../index.html">Portfolio</a>
+        <a href="#persona">Persona</a>
+        <a href="#ui-kit">UI Kit</a>
+        <a href="#prototype">Prototype</a>
+        <a class="nav-cta" href="prototype.html">Open Prototype</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../../index.html">← Back to Portfolio</a>
+        <div class="case-meta">
+          <span class="tag tag-teal">Case Study 2</span>
+          <span class="tag tag-neutral">Mobile App UX</span>
+        </div>
+        <h1 style="margin:12px 0 12px; font-size:clamp(28px,4vw,40px);">HabitOne — Minimal Daily Habit App</h1>
+        <p class="cs-lead" style="margin-bottom:20px;">
+          A distraction-free mobile habit tracker designed around 1-step onboarding, big 48px+ tap cards, and a simple 7-day streak view.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" style="background:var(--accent-teal);" href="#prototype">Try Mobile Prototype ↓</a>
+          <a class="btn btn-secondary" href="prototype.html" target="_blank" rel="noopener">Open Full Screen</a>
+        </div>
+
+        <div class="cs-meta-grid">
+          <div class="metric-card">
+            <div class="metric-label">Role</div>
+            <div class="metric-value">UI/UX Designer</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Tools</div>
+            <div class="metric-value">Figma, Design Tokens, HTML/CSS</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Screens</div>
+            <div class="metric-value">Welcome · Today · Streaks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="persona" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">01 · User Persona &amp; Flow</div>
+        <h2>Designing for quick daily check-ins</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Persona: Aarav (22, Student)</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              <strong>Goal:</strong> Check off 3 daily habits in under 5 seconds.<br />
+              <strong>Pain Point:</strong> Stops using habit apps that have complex setup forms and cluttered charts.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>3-Screen User Flow</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              <strong>1. Quick Setup:</strong> Pick habits → <strong>2. Today:</strong> Tap a card to mark done or add a habit → <strong>3. Streaks:</strong> View Mon–Sun consistency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ui-kit" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">02 · Mini UI Component Library</div>
+        <h2>Colors, buttons, and accessible tap targets</h2>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-top" style="background:#0d9488;"></div>
+            <div class="swatch-txt"><strong>Primary Teal</strong><br />#0D9488</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-top" style="background:#f0fdfa;"></div>
+            <div class="swatch-txt"><strong>Soft Mint</strong><br />#F0FDFA</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-top" style="background:#0f172a;"></div>
+            <div class="swatch-txt"><strong>Text Ink</strong><br />#0F172A</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-top" style="background:#e2e8f0;"></div>
+            <div class="swatch-txt"><strong>Card Border</strong><br />#E2E8F0</div>
+          </div>
+        </div>
+        <div class="panel" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <span class="btn btn-primary" style="background:#0d9488; min-height:48px;">Primary Button (48px)</span>
+          <span class="btn btn-secondary" style="min-height:48px;">Secondary Button</span>
+          <span class="tag tag-teal">✓ Done Badge</span>
+          <span class="tag tag-neutral">Tap to Complete</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">03 · Interactive Mobile Prototype</div>
+        <h2>Tap through Setup, Today, and Streaks</h2>
+        <div class="proto-frame-wrap">
+          <div class="proto-frame-bar">
+            <span>HabitOne Mobile Prototype</span>
+            <a class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" href="prototype.html" target="_blank" rel="noopener">Full Screen ↗</a>
+          </div>
+          <iframe class="proto-iframe" style="height:760px;" src="prototype.html" title="HabitOne Mobile Prototype"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../clarity-chat-ux/index.html">← Previous: ClarityChat</a>
+      <a href="../../index.html">Portfolio Home</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClarityChat — Simple AI Chat Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .back-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .toggle-err-btn {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-err-btn.active {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      min-height: 0;
+    }
+
+    .chat-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 18px;
+    }
+
+    .error-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .error-banner.show { display: flex; }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+
+    .bubble {
+      max-width: 640px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .cite {
+      border: 0;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cite.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sample-btn {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .sample-btn:hover { background: #f1f5f9; }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .composer input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 4px 8px;
+    }
+
+    .send-btn {
+      border: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sources-col {
+      background: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .source-card {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .source-card.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .sources-col { border-left: 0; border-top: 1px solid #e2e8f0; max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← Case Study</a>
+      <strong>ClarityChat</strong>
+    </div>
+    <button class="toggle-err-btn" id="errorToggleBtn">Test Offline Error</button>
+  </header>
+
+  <div class="layout">
+    <main class="chat-col">
+      <div class="error-banner" id="errorBanner">
+        <span><strong>Connection lost.</strong> Your typed question is saved—tap Try Again when back online.</span>
+        <button class="toggle-err-btn" id="retryBtn">Try Again</button>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div>
+        <div class="samples">
+          <button class="sample-btn" data-q="What is UX wireframing?">What is UX wireframing?</button>
+          <button class="sample-btn" data-q="Why use 48px touch targets?">Why use 48px touch targets?</button>
+          <button class="sample-btn" data-q="How should error states work?">How should error states work?</button>
+        </div>
+        <div class="composer">
+          <input id="chatInput" placeholder="Ask a question..." aria-label="Chat message" />
+          <button class="send-btn" id="sendBtn">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sources-col" aria-label="Sources">
+      <h2 style="margin:0 0 12px; font-size:14px;">Sources</h2>
+      <div id="sourcesList"></div>
+    </aside>
+  </div>
+
+  <script>
+    const SOURCES = [
+      { id: "1", title: "UX_Basics_Guide.pdf", page: "Page 4", note: "Wireframes show layout and flow before colors or fonts are added." },
+      { id: "2", title: "Mobile_Accessibility.md", page: "Section 2", note: "Buttons at least 48x48px prevent mis-taps on mobile screens." }
+    ];
+
+    const ANSWERS = {
+      "What is UX wireframing?": 'A wireframe is a simple layout blueprint showing where content and buttons go before visual styling <button class="cite" data-id="1">[1]</button>.',
+      "Why use 48px touch targets?": 'Making buttons at least 48px tall gives fingers enough room to tap accurately without hitting the wrong control <button class="cite" data-id="2">[2]</button>.',
+      "How should error states work?": 'Good error messages explain what went wrong in plain words, keep the user\'s input safe, and give a clear Retry button <button class="cite" data-id="1">[1]</button>.'
+    };
+
+    const messages = [
+      { role: "user", html: "What is UX wireframing?" },
+      { role: "ai", html: ANSWERS["What is UX wireframing?"] }
+    ];
+
+    let activeSource = "1";
+    let offline = false;
+
+    const messagesEl = document.getElementById("messages");
+    const sourcesEl = document.getElementById("sourcesList");
+    const chatInput = document.getElementById("chatInput");
+    const errorBanner = document.getElementById("errorBanner");
+    const errorToggleBtn = document.getElementById("errorToggleBtn");
+
+    function render() {
+      messagesEl.innerHTML = messages.map(m =>
+        `<div class="bubble ${m.role === "user" ? "user" : ""}">${m.html}</div>`
+      ).join("");
+
+      sourcesEl.innerHTML = SOURCES.map(s => `
+        <div class="source-card ${s.id === activeSource ? "active" : ""}">
+          <div style="font-weight:700; margin-bottom:3px;">[${s.id}] ${s.title}</div>
+          <div style="font-size:11px; color:#64748b; margin-bottom:6px;">${s.page}</div>
+          <div style="color:#475569; line-height:1.45;">"${s.note}"</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".cite").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === activeSource);
+        btn.addEventListener("click", () => {
+          activeSource = btn.dataset.id;
+          render();
+        });
+      });
+
+      errorBanner.classList.toggle("show", offline);
+      errorToggleBtn.classList.toggle("active", offline);
+      errorToggleBtn.textContent = offline ? "Offline Mode: ON" : "Test Offline Error";
+    }
+
+    function send(question) {
+      const q = (question ?? chatInput.value).trim();
+      if (!q) return;
+      if (offline) {
+        chatInput.value = q;
+        return;
+      }
+      messages.push({ role: "user", html: q });
+      messages.push({
+        role: "ai",
+        html: ANSWERS[q] || `Here is a simple answer for "${q}" backed by your workspace notes <button class="cite" data-id="1">[1]</button>.`
+      });
+      chatInput.value = "";
+      render();
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", () => send());
+    chatInput.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+
+    document.querySelectorAll(".sample-btn").forEach(btn => {
+      btn.addEventListener("click", () => send(btn.dataset.q));
+    });
+
+    errorToggleBtn.addEventListener("click", () => {
+      offline = !offline;
+      if (offline && !chatInput.value) chatInput.value = "How should error states work?";
+      render();
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      offline = false;
+      render();
+      send();
+    });
+
+    render();
+  </script>
+</body>
+</html>

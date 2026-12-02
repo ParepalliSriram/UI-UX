@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClarityChat — Simple AI Chat Redesign | Sriram Parepalli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">SP</span>
+        <span>Sriram Parepalli</span>
+      </a>
+      <nav class="nav-links" aria-label="Case study navigation">
+        <a href="../../index.html">Portfolio</a>
+        <a href="#problem">Problem</a>
+        <a href="#flow">User Flow</a>
+        <a href="#prototype">Prototype</a>
+        <a class="nav-cta" href="prototype.html">Open Prototype</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../../index.html">← Back to Portfolio</a>
+        <div class="case-meta">
+          <span class="tag tag-blue">Case Study 1</span>
+          <span class="tag tag-neutral">AI Chat UX</span>
+        </div>
+        <h1 style="margin:12px 0 12px; font-size:clamp(28px,4vw,40px);">ClarityChat — Simple AI Chat Redesign</h1>
+        <p class="cs-lead" style="margin-bottom:20px;">
+          A clean AI study helper designed to make answers easier to trust with clickable source cards and clear offline error recovery.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#prototype">Try Prototype ↓</a>
+          <a class="btn btn-secondary" href="prototype.html" target="_blank" rel="noopener">Open Full Screen</a>
+        </div>
+
+        <div class="cs-meta-grid">
+          <div class="metric-card">
+            <div class="metric-label">Role</div>
+            <div class="metric-value">UI/UX Designer</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Tools</div>
+            <div class="metric-value">Figma, HTML, CSS, JS</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Focus</div>
+            <div class="metric-value">Source Trust &amp; Error UX</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">01 · Problem</div>
+        <h2>Two simple issues users face in AI chat</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>1. Hard to verify answers</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              Users don't know which document an AI answer came from unless citations are visible right beside the chat.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>2. Lost text on errors</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              When a connection drops, users get frustrated if their typed question disappears without a simple retry button.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">02 · Solution &amp; Simple User Flow</div>
+        <h2>2-column layout with clickable citations</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Simple Flow</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              <strong>1. Ask question</strong> → <strong>2. Read answer with [1] tag</strong> → <strong>3. Tap tag to view source card</strong> → <strong>4. If offline, keep draft + show Retry</strong>.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Design Choices</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:15px;">
+              Used high-contrast blue badges for citations, a clean white card layout, and plain-English error copy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="cs-section">
+      <div class="container">
+        <div class="section-kicker">03 · Interactive Prototype</div>
+        <h2>Try clicking a [1] citation or "Test Offline Error"</h2>
+        <div class="proto-frame-wrap">
+          <div class="proto-frame-bar">
+            <span>ClarityChat Prototype</span>
+            <a class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" href="prototype.html" target="_blank" rel="noopener">Full Screen ↗</a>
+          </div>
+          <iframe class="proto-iframe" style="height:540px;" src="prototype.html" title="ClarityChat Prototype"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../../index.html">← Portfolio Home</a>
+      <a href="../habitone-mobile-ux/index.html">Next: HabitOne Mobile App →</a>
+    </div>
+  </footer>
+</body>
+</html>
